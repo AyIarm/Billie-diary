@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071827">
+<title>Billie's Diary</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap');
+:root{--bg:#061522;--panel:#0b2232;--panel2:#102b3c;--line:rgba(160,205,220,.15);--text:#e8f3f4;--muted:#91aeb8;--blue:#77b9d1;--mint:#9ed8d0;--accent:#4e91aa;--danger:#ef9c9c;--shadow:0 18px 50px rgba(0,0,0,.24)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#12384a 0,transparent 38%),radial-gradient(ellipse at 100% 30%,#102d40 0,transparent 34%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.shell{width:min(1100px,100%);margin:auto;padding:26px 22px 60px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:32px}.brand{display:flex;align-items:center;gap:12px}.orb{width:42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#8ec8d4,#1e536c 65%,#0b2638);box-shadow:0 0 30px #4e91aa55;position:relative}.orb:after{content:"";position:absolute;width:18px;height:18px;border-radius:50%;background:#d7eff0;top:7px;left:8px;opacity:.75}.brand h1{font:600 23px 'Playfair Display',serif;margin:0;letter-spacing:.2px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:2.4px;text-transform:uppercase;margin-top:3px}.top-actions{display:flex;gap:8px;align-items:center}.lang,.ghost{border:1px solid var(--line);background:#0b2232cc;color:var(--text);border-radius:999px;padding:9px 13px;font-size:12px}.lang.active{background:#1b5265;border-color:#5b9eb2}
+.hero{border:1px solid var(--line);border-radius:26px;min-height:250px;padding:34px;position:relative;overflow:hidden;background:linear-gradient(115deg,rgba(8,27,42,.96),rgba(17,58,75,.82)),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1400&q=85') center/cover;box-shadow:var(--shadow);display:flex;align-items:end}.hero:after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;right:-75px;top:-145px;border:1px solid #b5e5e855;box-shadow:0 0 0 28px #b5e5e80b,0 0 0 58px #b5e5e808}.hero-copy{position:relative;z-index:1;max-width:570px}.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#b1dce2}.hero h2{font:500 clamp(32px,6vw,52px) 'Playfair Display',serif;margin:12px 0}.hero p{color:#c3d9df;max-width:470px;line-height:1.7;margin:0;font-size:14px}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:18px 0 10px;margin-bottom:16px;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav button{white-space:nowrap;border:1px solid var(--line);background:#0b2232;color:var(--muted);padding:11px 16px;border-radius:999px;font-size:12px}.nav button.active{background:#1a5265;color:#effcff;border-color:#4c8da1}
+.section{display:none}.section.active{display:block;animation:fade .25s ease}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:12px 0 18px}.section-head h3{font:500 29px 'Playfair Display',serif;margin:0}.section-head p{color:var(--muted);font-size:12px;margin:6px 0 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,#0d2637,#091d2b);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}.card h4{font:500 20px 'Playfair Display',serif;margin:0 0 14px}.card p{color:var(--muted);font-size:13px;line-height:1.65}
+label{display:block;color:#b8d0d6;font-size:11px;letter-spacing:.4px;margin:13px 0 7px}input,textarea,select{width:100%;border:1px solid #28485a;background:#061925;color:var(--text);border-radius:12px;padding:12px 13px;outline:none;font-size:13px}input:focus,textarea:focus,select:focus{border-color:#72b6c8;box-shadow:0 0 0 3px #72b6c81c}textarea{min-height:110px;resize:vertical;line-height:1.6}input::placeholder,textarea::placeholder{color:#66818d}
+.btn{border:0;border-radius:999px;padding:12px 18px;background:linear-gradient(120deg,#8bcbd2,#4c91a8);color:#061925;font-weight:700;font-size:12px}.btn.secondary{background:#17384a;color:#d9eef0;border:1px solid #31586a}.btn.danger{background:#492b37;color:#ffd9df;border:1px solid #754553}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.full{width:100%}
+.entry-list{display:grid;gap:12px;margin-top:16px}.entry{background:#0a2030;border:1px solid var(--line);border-radius:16px;padding:16px}.entry-top{display:flex;justify-content:space-between;gap:10px;align-items:start}.entry h5{font:500 18px 'Playfair Display',serif;margin:0 0 5px}.meta{font-size:10px;color:var(--muted);letter-spacing:.6px}.entry p{white-space:pre-wrap;color:#c5d9de;font-size:13px;line-height:1.65;margin:12px 0}.entry a{color:#9ed8e2;font-size:12px;overflow-wrap:anywhere}.tag{display:inline-block;background:#173b4c;color:#b9e2e4;border-radius:999px;padding:5px 9px;font-size:10px;margin:7px 5px 0 0}.empty{padding:25px;text-align:center;border:1px dashed #315367;border-radius:16px;color:var(--muted);font-size:13px}
+.song-feature{background:linear-gradient(135deg,#102f42,#0a1d2b);border:1px solid #47798a55;border-radius:20px;padding:22px;margin-bottom:16px;display:grid;grid-template-columns:1fr auto;gap:15px;align-items:center}.song-feature strong{font:500 23px 'Playfair Display',serif}.song-feature span{display:block;color:var(--muted);font-size:11px;margin-top:6px}
+.mood-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.mood{padding:14px 8px;border:1px solid var(--line);border-radius:14px;text-align:center;background:#0a2030;color:#d8e9eb;font-size:12px}.mood input{display:none}.mood:has(input:checked){border-color:#80c4d1;background:#174255;box-shadow:0 0 0 2px #80c4d122}.mood .emoji{display:block;font-size:22px;margin-bottom:6px}
+.login-wrap{min-height:78vh;display:grid;place-items:center}.login{width:min(430px,100%);text-align:center}.login .orb{margin:0 auto 16px;width:58px;height:58px}.login h2{font:500 34px 'Playfair Display',serif;margin:0 0 8px}.login p{color:var(--muted);font-size:13px;line-height:1.6}.login .card{text-align:left;margin-top:22px}
+.footer{text-align:center;color:#65838e;font-size:10px;letter-spacing:1px;margin-top:40px}
+@media(max-width:700px){.shell{padding:18px 15px 40px}.top{margin-bottom:20px}.brand h1{font-size:20px}.hero{padding:25px;min-height:230px;border-radius:21px}.hero h2{font-size:37px}.grid{grid-template-columns:1fr}.section-head{align-items:start;flex-direction:column}.song-feature{grid-template-columns:1fr}.mood-grid{grid-template-columns:repeat(2,1fr)}.card{padding:17px}.nav{margin-right:-15px;padding-right:15px}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div id="loginScreen" class="login-wrap">
+    <div class="login">
+      <div class="orb"></div>
+      <div class="eyebrow">little moments, on repeat</div>
+      <h2>Billie's Diary</h2>
+      <p id="loginIntro" class="login-note">songs i want to remember ♡</p>
+      <div class="card">
+        <label id="passwordLabel" for="password">Tu contraseña</label>
+        <input id="password" type="password" autocomplete="current-password" placeholder="Mínimo 10 caracteres">
+        <div class="actions"><button class="btn full" id="unlockBtn">Entrar a mi diario</button></div>
+        <p id="loginNote" style="font-size:10px;margin-bottom:0">Tus entradas se cifran en este navegador. No se suben a ningún servidor.</p>
+        <p id="loginError" style="color:var(--danger);min-height:16px"></p>
+      </div>
+      <div class="top-actions" style="justify-content:center;margin-top:14px">
+        <button class="lang active" data-lang="es">ES</button><button class="lang" data-lang="en">EN</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="app" class="hidden">
+    <header class="top">
+      <div class="brand"><div class="orb"></div><div><h1>Billie's Diary</h1><small>music · memories · feelings</small></div></div>
+      <div class="top-actions"><button class="lang active" data-lang="es">ES</button><button class="lang" data-lang="en">EN</button><button class="ghost" id="lockBtn">⟡ <span data-i18n="lock">Bloquear</span></button></div>
+    </header>
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow" data-i18n="heroEyebrow">un lugar para sentirlo todo</div><h2 data-i18n="heroTitle">Some songs feel like memories.</h2><p data-i18n="heroText">Un pequeño archivo de canciones, pensamientos y momentos que no quieres olvidar.</p></div>
+    </section>
+    <nav class="nav" aria-label="Main navigation">
+      <button class="active" data-page="today" data-i18n="navToday">Today's song</button>
+      <button data-page="thoughts" data-i18n="navThoughts">My thoughts</button>
+      <button data-page="collection" data-i18n="navCollection">My music collection</button>
+      <button data-page="feelings" data-i18n="navFeelings">How music makes me feel</button>
+    </nav>
+
+    <section class="section active" id="today">
+      <div class="section-head"><div><h3 data-i18n="todayTitle">Today's song</h3><p data-i18n="todaySub">La canción que se quedó contigo hoy.</p></div></div>
+      <div class="song-feature"><div><strong data-i18n="songPrompt">What did you listen to today?</strong><span data-i18n="songPromptSub">Guarda la canción y lo que te hizo sentir.</span></div><div class="eyebrow">LISTEN · FEEL · REMEMBER</div></div>
+      <div class="grid">
+        <div class="card">
+          <h4 data-i18n="newSong">Save a song</h4>
+          <form id="songForm">
+            <label data-i18n="songName">Nombre de la canción *</label><input id="songName" required maxlength="120" placeholder="The Greatest">
+            <label data-i18n="artist">Artista</label><input id="songArtist" maxlength="100" placeholder="Billie Eilish">
+            <label data-i18n="album">Álbum</label><input id="songAlbum" maxlength="100" placeholder="HIT ME HARD AND SOFT">
+            <label data-i18n="songDate">Fecha</label><input id="songDate" type="date" required>
+            <label data-i18n="songLink">Enlace de Spotify / YouTube (opcional)</label><input id="songLink" type="url" placeholder="https://...">
+            <label data-i18n="transmits">¿Qué te transmite?</label><textarea id="songFeeling" placeholder="Me parece que transmite..."></textarea>
+            <label data-i18n="whyLike">¿Por qué te gustó?</label><textarea id="songWhy" placeholder="Hoy me hizo pensar en..."></textarea>
+            <div class="actions"><button class="btn" type="submit" data-i18n="saveSong">Guardar canción</button><button class="btn secondary" type="reset" data-i18n="clear">Limpiar</button></div>
+          </form>
+        </div>
+        <div class="card"><h4 data-i18n="recentSongs">Recently saved</h4><div id="recentSongs" class="entry-list"></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="thoughts">
+      <div class="section-head"><div><h3 data-i18n="thoughtTitle">My thoughts</h3><p data-i18n="thoughtSub">No todo tiene que convertirse en una canción.</p></div></div>
+      <div class="grid">
+        <div class="card"><h4 data-i18n="writeThought">Write a little</h4>
+          <form id="thoughtForm">
+            <label data-i18n="title">Título</label><input id="thoughtTitle" maxlength="120" placeholder="A quiet evening...">
+            <label data-i18n="date">Fecha</label><input id="thoughtDate" type="date" required>
+            <label data-i18n="yourWords">Tus palabras</label><textarea id="thoughtBody" required style="min-height:190px" placeholder="Hoy quiero recordar que..."></textarea>
+            <div class="actions"><button class="btn" type="submit" data-i18n="saveThought">Guardar pensamiento</button></div>
+          </form>
+        </div>
+        <div class="card"><h4 data-i18n="pastThoughts">Your pages</h4><div id="thoughtList" class="entry-list"></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="collection">
+      <div class="section-head"><div><h3 data-i18n="collectionTitle">My music collection</h3><p data-i18n="collectionSub">Una colección pequeña de canciones importantes.</p></div></div>
+      <div class="grid">
+        <div class="card"><h4 data-i18n="addFavorite">Add to your collection</h4>
+          <form id="collectionForm">
+            <label data-i18n="songName">Nombre de la canción *</label><input id="colName" required maxlength="120">
+            <label data-i18n="artist">Artista</label><input id="colArtist" maxlength="100">
+            <label data-i18n="album">Álbum</label><input id="colAlbum" maxlength="100">
+            <label data-i18n="songLink">Enlace de Spotify / YouTube (opcional)</label><input id="colLink" type="url" placeholder="https://...">
+            <label data-i18n="note">Una pequeña nota</label><textarea id="colNote" placeholder="Esta canción es especial porque..."></textarea>
+            <div class="actions"><button class="btn" type="submit" data-i18n="addSong">Añadir canción</button></div>
+          </form>
+        </div>
+        <div class="card"><h4 data-i18n="yourCollection">Your collection</h4><div id="collectionList" class="entry-list"></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="feelings">
+      <div class="section-head"><div><h3 data-i18n="feelTitle">How music makes me feel</h3><p data-i18n="feelSub">Ponle un nombre al sentimiento, aunque sea difícil de explicar.</p></div></div>
+      <div class="grid">
+        <div class="card"><h4 data-i18n="saveFeeling">Save a feeling</h4>
+          <form id="feelingForm">
+            <label data-i18n="chooseMood">¿Cómo te sientes?</label>
+            <div class="mood-grid">
+              <label class="mood"><input type="radio" name="mood" value="Nostalgia"><span class="emoji">🌊</span><span data-i18n="nostalgia">Nostalgia</span></label>
+              <label class="mood"><input type="radio" name="mood" value="Calma"><span class="emoji">☁️</span><span data-i18n="calm">Calma</span></label>
+              <label class="mood"><input type="radio" name="mood" value="Tristeza"><span class="emoji">🌧️</span><span data-i18n="sad">Tristeza</span></label>
+              <label class="mood"><input type="radio" name="mood" value="Felicidad"><span class="emoji">☀️</span><span data-i18n="happy">Felicidad</span></label>
+              <label class="mood"><input type="radio" name="mood" value="Confusión"><span class="emoji">🫧</span><span data-i18n="confused">Confusión</span></label>
+              <label class="mood"><input type="radio" name="mood" value="Esperanza"><span class="emoji">✨</span><span data-i18n="hope">Esperanza</span></label>
+            </div>
+            <label data-i18n="songConnected">Canción relacionada</label><input id="feelSong" placeholder="Birds of a Feather">
+            <label data-i18n="feelingDate">Fecha</label><input id="feelDate" type="date" required>
+            <label data-i18n="describeFeeling">Describe este sentimiento</label><textarea id="feelBody" placeholder="Esta canción me hace sentir..."></textarea>
+            <div class="actions"><button class="btn" type="submit" data-i18n="saveFeelingBtn">Guardar sentimiento</button></div>
+          </form>
+        </div>
+        <div class="card"><h4 data-i18n="feelingArchive">Feeling archive</h4><div id="feelingList" class="entry-list"></div></div>
+      </div>
+    </section>
+    <div class="footer">BILLIE'S DIARY · YOUR MUSIC, YOUR MEMORIES · PRIVATE BY DESIGN</div>
+  </main>
+</div>
+<script>
+const DB_KEY='billies_diary_encrypted_v1', LANG_KEY='billies_diary_language';
+let lang=localStorage.getItem(LANG_KEY)||'es', cryptoKey=null, data={songs:[],thoughts:[],collection:[],feelings:[]};
+const $=id=>document.getElementById(id);
+const today=()=>new Date().toISOString().slice(0,10);
+const words={
+es:{lock:'Bloquear',heroEyebrow:'un lugar para sentirlo todo',heroTitle:'Some songs feel like memories.',heroText:'Un pequeño archivo de canciones, pensamientos y momentos que no quieres olvidar.',navToday:"Today's song",navThoughts:'My thoughts',navCollection:'My music collection',navFeelings:'How music makes me feel',todayTitle:"Today's song",todaySub:'La canción que se quedó contigo hoy.',songPrompt:'What did you listen to today?',songPromptSub:'Guarda la canción y lo que te hizo sentir.',newSong:'Guardar una canción',songName:'Nombre de la canción *',artist:'Artista',album:'Álbum',songDate:'Fecha',songLink:'Enlace de Spotify / YouTube (opcional)',transmits:'¿Qué te transmite?',whyLike:'¿Por qué te gustó?',saveSong:'Guardar canción',clear:'Limpiar',recentSongs:'Guardadas recientemente',thoughtTitle:'My thoughts',thoughtSub:'No todo tiene que convertirse en una canción.',writeThought:'Escribe un poco',title:'Título',date:'Fecha',yourWords:'Tus palabras',saveThought:'Guardar pensamiento',pastThoughts:'Tus páginas',collectionTitle:'My music collection',collectionSub:'Una colección pequeña de canciones importantes.',addFavorite:'Añadir a tu colección',note:'Una pequeña nota',addSong:'Añadir canción',yourCollection:'Tu colección',feelTitle:'How music makes me feel',feelSub:'Ponle un nombre al sentimiento, aunque sea difícil de explicar.',saveFeeling:'Guardar un sentimiento',chooseMood:'¿Cómo te sientes?',nostalgia:'Nostalgia',calm:'Calma',sad:'Tristeza',happy:'Felicidad',confused:'Confusión',hope:'Esperanza',songConnected:'Canción relacionada',feelingDate:'Fecha',describeFeeling:'Describe este sentimiento',saveFeelingBtn:'Guardar sentimiento',feelingArchive:'Archivo de sentimientos',empty:'Todavía no hay nada aquí. Empieza guardando algo tuyo.',delete:'Eliminar',song:'Canción',thought:'Pensamiento',feeling:'Sentimiento',artistLabel:'Artista',albumLabel:'Álbum',openLink:'Abrir canción',confirmDelete:'¿Eliminar este recuerdo?',needMood:'Elige un estado de ánimo.',badLink:'El enlace debe comenzar por http:// o https://.',unlock:'Entrar a mi diario',wrong:'Contraseña incorrecta o datos dañados.',short:'Usa una contraseña de al menos 10 caracteres.',loginIntro:'songs i want to remember ♡',passwordLabel:'Tu contraseña',loginNote:'Tus entradas se cifran en este navegador. No se suben a ningún servidor.',first:'Crea una contraseña de al menos 10 caracteres. No la olvides: no hay recuperación.'},
+en:{lock:'Lock',heroEyebrow:'a place to feel everything',heroTitle:'Some songs feel like memories.',heroText:'A little archive of songs, thoughts and moments you do not want to forget.',navToday:"Today's song",navThoughts:'My thoughts',navCollection:'My music collection',navFeelings:'How music makes me feel',todayTitle:"Today's song",todaySub:'The song that stayed with you today.',songPrompt:'What did you listen to today?',songPromptSub:'Save the song and how it made you feel.',newSong:'Save a song',songName:'Song title *',artist:'Artist',album:'Album',songDate:'Date',songLink:'Spotify / YouTube link (optional)',transmits:'What does it make you feel?',whyLike:'Why did you like it?',saveSong:'Save song',clear:'Clear',recentSongs:'Recently saved',thoughtTitle:'My thoughts',thoughtSub:'Not everything has to become a song.',writeThought:'Write a little',title:'Title',date:'Date',yourWords:'Your words',saveThought:'Save thought',pastThoughts:'Your pages',collectionTitle:'My music collection',collectionSub:'A little collection of songs that matter.',addFavorite:'Add to your collection',note:'A little note',addSong:'Add song',yourCollection:'Your collection',feelTitle:'How music makes me feel',feelSub:'Give the feeling a name, even if it is hard to explain.',saveFeeling:'Save a feeling',chooseMood:'How are you feeling?',nostalgia:'Nostalgia',calm:'Calm',sad:'Sadness',happy:'Happiness',confused:'Confusion',hope:'Hope',songConnected:'Related song',feelingDate:'Date',describeFeeling:'Describe this feeling',saveFeelingBtn:'Save feeling',feelingArchive:'Feeling archive',empty:'Nothing here yet. Start by saving something of your own.',delete:'Delete',song:'Song',thought:'Thought',feeling:'Feeling',artistLabel:'Artist',albumLabel:'Album',openLink:'Open song',confirmDelete:'Delete this memory?',needMood:'Choose a mood.',badLink:'The link must start with http:// or https://.',unlock:'Enter my diary',wrong:'Incorrect password or damaged data.',short:'Use a password with at least 10 characters.',loginIntro:'songs i want to remember ♡',passwordLabel:'Your password',loginNote:'Your entries are encrypted in this browser. They are not uploaded to a server.',first:'Create a password with at least 10 characters. Do not forget it: there is no recovery.'}
+};
+function t(k){return words[lang][k]||k}
+function setLang(l){lang=l;localStorage.setItem(LANG_KEY,l);document.documentElement.lang=l;document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(words[l][k])el.textContent=words[l][k]});document.querySelectorAll('.lang').forEach(b=>b.classList.toggle('active',b.dataset.lang===l));$('loginIntro').textContent=t('loginIntro');$('passwordLabel').textContent=t('passwordLabel');$('loginNote').textContent=t('loginNote');$('unlockBtn').textContent=t('unlock');if(!$('app').classList.contains('hidden'))renderAll()}
+document.querySelectorAll('.lang').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+function b64(buf){return btoa(String.fromCharCode(...new Uint8Array(buf)))}
+function un64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function derive(password,salt){const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(password),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:310000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+async function saveData(){const iv=crypto.getRandomValues(new Uint8Array(12));const encrypted=await crypto.subtle.encrypt({name:'AES-GCM',iv},cryptoKey,new TextEncoder().encode(JSON.stringify(data)));localStorage.setItem(DB_KEY,JSON.stringify({salt:b64(window._salt),iv:b64(iv),cipher:b64(encrypted),v:1}))}
+async function unlock(){const pw=$('password').value;if(pw.length<10){$('loginError').textContent=t('short');return}try{const raw=localStorage.getItem(DB_KEY);if(!raw){window._salt=crypto.getRandomValues(new Uint8Array(16));cryptoKey=await derive(pw,window._salt);data={songs:[],thoughts:[],collection:[],feelings:[]};await saveData()}else{const saved=JSON.parse(raw);window._salt=un64(saved.salt);cryptoKey=await derive(pw,window._salt);const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:un64(saved.iv)},cryptoKey,un64(saved.cipher));data=JSON.parse(new TextDecoder().decode(plain));} $('loginScreen').classList.add('hidden');$('app').classList.remove('hidden');$('loginError').textContent='';setDefaults();renderAll()}catch(e){cryptoKey=null;$('loginError').textContent=t('wrong')}}
+$('unlockBtn').addEventListener('click',unlock);$('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+function setDefaults(){['songDate','thoughtDate','feelDate'].forEach(id=>$(id).value=today())}
+$('lockBtn').addEventListener('click',()=>{cryptoKey=null;$('app').classList.add('hidden');$('loginScreen').classList.remove('hidden');$('password').value=''});
+document.querySelectorAll('.nav button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===btn.dataset.page))}));
+function safeUrl(s){if(!s)return '';try{const u=new URL(s);return ['http:','https:'].includes(u.protocol)?u.href:''}catch{return ''}}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function card(title,meta,body,link,kind,id,tags=''){return `<article class="entry"><div class="entry-top"><div><h5>${esc(title||t(kind))}</h5><div class="meta">${esc(meta||'')}</div></div><button class="ghost" onclick="removeItem('${kind}','${id}')" aria-label="${t('delete')}">×</button></div>${tags?`<div>${tags}</div>`:''}${body?`<p>${esc(body)}</p>`:''}${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${t('openLink')} ↗</a>`:''}</article>`}
+function renderList(id,arr,kind,fn){$(id).innerHTML=arr.length?arr.slice().reverse().map(fn).join(''):`<div class="empty">${t('empty')}</div>`}
+function renderAll(){
+renderList('recentSongs',data.songs,'song',x=>card(x.name,`${x.date||''} · ${x.artist||''} · ${x.album||''}`,`${x.feeling||''}${x.why?'\n\n'+x.why:''}`,x.link,'songs',x.id));
+renderList('thoughtList',data.thoughts,'thought',x=>card(x.title||t('thought'),x.date,x.body,'','thoughts',x.id));
+renderList('collectionList',data.collection,'song',x=>card(x.name,`${x.artist||''} · ${x.album||''}`,x.note,x.link,'collection',x.id));
+renderList('feelingList',data.feelings,'feeling',x=>card(x.mood,`${x.date||''} · ${x.song||''}`,x.body,'','feelings',x.id,`<span class="tag">${esc(x.mood)}</span>`));
+}
+async function removeItem(kind,id){if(!confirm(t('confirmDelete')))return;data[kind]=data[kind].filter(x=>x.id!==id);await saveData();renderAll()}
+function id(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random()}
+function validLink(value){return !value||!!safeUrl(value)}
+$('songForm').addEventListener('submit',async e=>{e.preventDefault();const link=$('songLink').value.trim();if(!validLink(link)){alert(t('badLink'));return}data.songs.push({id:id(),name:$('songName').value.trim(),artist:$('songArtist').value.trim(),album:$('songAlbum').value.trim(),date:$('songDate').value,link:safeUrl(link),feeling:$('songFeeling').value.trim(),why:$('songWhy').value.trim()});await saveData();e.target.reset();$('songDate').value=today();renderAll()});
+$('thoughtForm').addEventListener('submit',async e=>{e.preventDefault();data.thoughts.push({id:id(),title:$('thoughtTitle').value.trim(),date:$('thoughtDate').value,body:$('thoughtBody').value.trim()});await saveData();e.target.reset();$('thoughtDate').value=today();renderAll()});
+$('collectionForm').addEventListener('submit',async e=>{e.preventDefault();const link=$('colLink').value.trim();if(!validLink(link)){alert(t('badLink'));return}data.collection.push({id:id(),name:$('colName').value.trim(),artist:$('colArtist').value.trim(),album:$('colAlbum').value.trim(),link:safeUrl(link),note:$('colNote').value.trim()});await saveData();e.target.reset();renderAll()});
+$('feelingForm').addEventListener('submit',async e=>{e.preventDefault();const mood=document.querySelector('input[name="mood"]:checked');if(!mood){alert(t('needMood'));return}data.feelings.push({id:id(),mood:mood.value,date:$('feelDate').value,song:$('feelSong').value.trim(),body:$('feelBody').value.trim()});await saveData();e.target.reset();$('feelDate').value=today();renderAll()});
+setLang(lang);
+</script>
+</body>
+</html>
